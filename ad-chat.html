@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ad-chat — Ahmad Haikal</title>
+<meta name="description" content="A shared team inbox for WhatsApp, built on Meta's official Cloud API — conversations, templates, broadcasts and labels in one place.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-accent="chat">
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand back" href="index.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      All work
+    </a>
+    <div class="links">
+      <a href="ad-lms.html">LMS</a>
+      <a href="ad-lentur.html">Lentur</a>
+      <a href="ad-monitor.html">Monitor</a>
+      <a class="btn btn-line" style="padding:8px 16px" href="assets/pdf/ad-chat.pdf" target="_blank">PDF</a>
+    </div>
+  </div>
+</nav>
+
+<header class="phero">
+  <div class="grain"></div>
+  <div class="wrap">
+    <div class="eyebrow">Messaging · WhatsApp Cloud API</div>
+    <h1>ad-chat</h1>
+    <p class="tagline">A shared team inbox for WhatsApp, built on Meta's official Cloud API — conversations, templates, broadcasts and labels in one place.</p>
+    <div class="sites">
+      <b>LIVE</b>
+      <a href="https://chat.5stepads.com" target="_blank">chat.5stepads.com</a>
+    </div>
+    <div class="cta">
+      <a class="btn btn-ghost" href="assets/pdf/ad-chat.pdf" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+        Download PDF
+      </a>
+      <a class="btn btn-ghost" href="https://chat.5stepads.com" target="_blank">Visit site →</a>
+    </div>
+  </div>
+</header>
+
+<div class="mstrip">
+  <div class="wrap">
+    <div class="m"><div class="n">Cloud</div><div class="l">Official API</div></div>
+    <div class="m"><div class="n">Team</div><div class="l">Shared inbox</div></div>
+    <div class="m"><div class="n">24h</div><div class="l">Reply window</div></div>
+    <div class="m"><div class="n">Live</div><div class="l">Webhook-driven</div></div>
+  </div>
+</div>
+
+<div class="shotwrap">
+  <div class="wrap">
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><b>ad-chat · Shared inbox</b></div>
+      <img src="assets/img/chat-hero.png" alt="ad-chat shared team inbox">
+    </div>
+  </div>
+</div>
+
+<main class="content">
+  <div class="wrap">
+
+    <section class="sec">
+      <div><span class="no">01</span><h2>Overview</h2></div>
+      <div class="rule"></div>
+      <p class="lead">ad-chat is a purpose-built team inbox for handling customer conversations on WhatsApp through Meta's official Cloud API — the sanctioned, compliant way to operate a business number at scale.</p>
+      <p>It gives the 5StepAds team one place to receive and reply to WhatsApp messages, manage approved message templates, run broadcasts, organise contacts with labels, and review conversation analytics. Inbound messages arrive in real time via a verified webhook; outbound replies and media are sent through the Cloud API — all persisted in a single Supabase project so the whole team sees the same threads.</p>
+      <div class="grid3" style="margin-top:22px">
+        <div class="card"><span class="ico">Core</span><h4>Inbox</h4><p>Live conversation threads, contact details and the 24-hour reply-window state at a glance.</p></div>
+        <div class="card"><span class="ico">Outreach</span><h4>Templates &amp; broadcasts</h4><p>Manage approved templates and send broadcasts — kept on the Cloud API for compliance.</p></div>
+        <div class="card"><span class="ico">Organise</span><h4>Contacts &amp; labels</h4><p>A contact roster with labels, plus conversation analytics to track volume and response.</p></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div><span class="no">02</span><h2>Architecture</h2></div>
+      <div class="rule"></div>
+      <p>A Next.js App Router application over Supabase, driven by WhatsApp's event model. Meta calls a verified webhook with inbound messages and delivery statuses; the app writes them to Postgres and renders them in the inbox. Sends go out through authenticated Cloud API calls and are reflected back into the same conversation store.</p>
+      <table>
+        <thead><tr><th>Component</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Webhook</strong></td><td>Verifies Meta's handshake and request signature, then ingests messages &amp; statuses.</td></tr>
+          <tr><td><strong>Inbox API</strong></td><td>Conversations, threads, contact updates, reply-window checks and media sends.</td></tr>
+          <tr><td><strong>Conversation store</strong></td><td>One Supabase project holds messages, contacts, templates, labels and team members.</td></tr>
+          <tr><td><strong>Companion worker</strong></td><td>An optional self-hosted service can bridge a second line into the same message store — a cleanly decoupled, long-lived process rather than a serverless route.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><b>Serverless-aware design.</b> The core app lives happily on serverless request/response. A persistent, always-on connection (the optional second-line bridge) is deliberately kept as its own long-lived process and integrated purely through shared database tables — inbound messages written straight to the message store, outbound sends picked up from a queued-row pattern, and connection status surfaced through a status row the UI polls. No direct network coupling between the two.</div>
+    </section>
+
+    <section class="sec">
+      <div><span class="no">03</span><h2>Technology stack</h2></div>
+      <div class="rule"></div>
+      <table>
+        <thead><tr><th>Concern</th><th>Technology</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Framework</strong></td><td>Next.js 16 (App Router)</td><td>React 19, Server Components</td></tr>
+          <tr><td><strong>Language</strong></td><td>TypeScript</td><td>Zod schemas for request validation</td></tr>
+          <tr><td><strong>Styling</strong></td><td>Tailwind CSS v4</td><td>lucide-react icons, clsx</td></tr>
+          <tr><td><strong>Data &amp; auth</strong></td><td>Supabase — Postgres + Auth + Storage</td><td>Dedicated project; team-member table as the access gate</td></tr>
+          <tr><td><strong>Messaging</strong></td><td>WhatsApp Cloud API (Meta)</td><td>Official Business Platform integration</td></tr>
+          <tr><td><strong>Media</strong></td><td>Supabase Storage · audio encoding (lamejs)</td><td>Media sends with a pruning cron</td></tr>
+          <tr><td><strong>Hosting / edge</strong></td><td>Vercel · Cloudflare (DNS/CDN) · optional self-hosted worker</td><td>Public HTTPS endpoint required for Meta webhooks</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sec">
+      <div><span class="no">04</span><h2>Security &amp; compliance</h2></div>
+      <div class="rule"></div>
+      <p class="lead">Because the app operates a real business number on Meta's platform, security and platform-compliance are the same concern — the integration is built the way Meta intends it to be.</p>
+      <ul class="feat">
+        <li><b>Official Cloud API, not automation.</b> The product is built on Meta's sanctioned Business Platform — the compliant route for operating a WhatsApp business number — rather than any form of consumer-app automation.</li>
+        <li><b>Verified webhooks.</b> The webhook endpoint confirms Meta's GET verify-token handshake and validates the request signature against the App Secret before accepting any payload.</li>
+        <li><b>No self-service signup.</b> Access is restricted to seeded team members with a role on the <code>team_members</code> table — there is no open registration into the inbox.</li>
+        <li><b>Template management is admin-only.</b> Creating or deleting message templates is gated to admins, because it directly affects the business's real WhatsApp quality rating with Meta.</li>
+        <li><b>Reply-window compliance.</b> The app tracks the 24-hour customer-service window and distinguishes free-text replies from template messages, so outreach stays within WhatsApp's messaging rules.</li>
+        <li><b>Server-side trust &amp; validation.</b> Privileged operations run through the service role; all inbound request bodies are validated with Zod; secrets live in environment config, never in the client.</li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <div><span class="no">05</span><h2>Implementation highlights</h2></div>
+      <div class="rule"></div>
+      <div class="grid2">
+        <div class="card"><h4>Real-time shared inbox</h4><p>Inbound messages and delivery statuses land via webhook and appear in a team-wide thread view, with per-contact history and a clear reply-window indicator.</p></div>
+        <div class="card"><h4>Template &amp; broadcast tooling</h4><p>Manage approved templates (with header-sample support) and run broadcasts through the Cloud API — the right channel for proactive, at-scale messaging.</p></div>
+        <div class="card"><h4>Media messaging</h4><p>Send images, audio and documents, with client-side audio encoding and a scheduled media-pruning job to keep storage tidy.</p></div>
+        <div class="card"><h4>Contacts, labels &amp; analytics</h4><p>A contact roster with manual name-matching and labels, plus conversation analytics and a system log for operational visibility.</p></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div><span class="no">06</span><h2>Optimizations</h2></div>
+      <div class="rule"></div>
+      <ul class="feat">
+        <li><b>Event-driven, not polled.</b> Inbound traffic is pushed by Meta's webhook rather than polled, so the inbox reflects new messages immediately without wasted requests.</li>
+        <li><b>Database as the integration bus.</b> The optional second-line worker couples to the app only through shared tables (inbound writes, a queued-send pattern, a polled status row) — a clean, resilient decoupling with no direct network dependency.</li>
+        <li><b>Automatic media hygiene.</b> A pruning cron reclaims stored media so the Storage footprint stays bounded over time.</li>
+        <li><b>Validated, typed boundaries.</b> Zod validation at every API boundary turns malformed input into clean errors instead of runtime surprises.</li>
+        <li><b>Lean client.</b> Server Components and server routes keep the heavy work server-side; the browser ships only what it needs to render the inbox.</li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <div><span class="no">07</span><h2>System at a glance</h2></div>
+      <div class="rule"></div>
+      <div class="kv">
+        <div class="k">Channel</div><div class="v">WhatsApp Business Platform — official Meta Cloud API</div>
+        <div class="k">Surfaces</div><div class="v">Inbox · templates · broadcasts · contacts · labels · analytics · settings</div>
+        <div class="k">Ingestion</div><div class="v">Verified, signature-checked webhook for messages &amp; delivery statuses</div>
+        <div class="k">Access</div><div class="v">Seeded team members only; admin-gated template management</div>
+        <div class="k">Compliance</div><div class="v">24-hour reply window tracked; broadcasts kept on the Cloud API</div>
+        <div class="k">Companion</div><div class="v">Optional self-hosted worker bridging a second line via shared tables</div>
+      </div>
+      <div class="ways">
+        <h4>Ways of working</h4>
+        <p>Delivered with an <b>AI-assisted development workflow</b> (Claude) applied with disciplined engineering practice: an official, platform-compliant integration, signature-verified webhooks, Zod-validated API boundaries, service-role-only privileged writes, and secrets kept in environment config. AI accelerated delivery; the architecture, security model and compliance decisions were human-owned and reviewed.</p>
+      </div>
+    </section>
+
+    <div class="endcta">
+      <div>
+        <h3>Want the full write-up?</h3>
+        <p>The complete portfolio document for this project, formatted as a PDF.</p>
+      </div>
+      <a class="btn btn-primary" href="assets/pdf/ad-chat.pdf" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+        Download PDF
+      </a>
+    </div>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="who">Ahmad Haikal <span>5StepAds · Kuala Lumpur</span></div>
+    <div class="nav-l">
+      <a href="index.html">All work</a>
+      <a href="ad-lms.html">LMS</a>
+      <a href="ad-lentur.html">Lentur</a>
+      <a href="ad-monitor.html">Monitor</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

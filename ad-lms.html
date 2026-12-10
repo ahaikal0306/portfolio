@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5StepAds Learning Platform — Ahmad Haikal</title>
+<meta name="description" content="An end-to-end course commerce & learning ecosystem — storefront, checkout, back-office and student portal — on one shared Supabase backbone.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-accent="lms">
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand back" href="index.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      All work
+    </a>
+    <div class="links">
+      <a href="ad-lentur.html">Lentur</a>
+      <a href="ad-monitor.html">Monitor</a>
+      <a href="ad-chat.html">Chat</a>
+      <a class="btn btn-line" style="padding:8px 16px" href="assets/pdf/ad-lms.pdf" target="_blank">PDF</a>
+    </div>
+  </div>
+</nav>
+
+<header class="phero">
+  <div class="grain"></div>
+  <div class="wrap">
+    <div class="eyebrow">Learning Platform · Commerce</div>
+    <h1>5StepAds Learning Platform</h1>
+    <p class="tagline">An end-to-end course commerce &amp; learning ecosystem — storefront, checkout, back-office and student portal — built on one shared Supabase backbone.</p>
+    <div class="sites">
+      <b>LIVE</b>
+      <a href="https://5stepads.com" target="_blank">5stepads.com</a><span class="sep">·</span>
+      <a href="https://lms.5stepads.com" target="_blank">lms.5stepads.com</a><span class="sep">·</span>
+      <a href="https://admin.5stepads.com" target="_blank">admin.5stepads.com</a>
+    </div>
+    <div class="cta">
+      <a class="btn btn-ghost" href="assets/pdf/ad-lms.pdf" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+        Download PDF
+      </a>
+      <a class="btn btn-ghost" href="https://5stepads.com" target="_blank">Visit site →</a>
+    </div>
+  </div>
+</header>
+
+<div class="mstrip">
+  <div class="wrap">
+    <div class="m"><div class="n">4</div><div class="l">Integrated apps</div></div>
+    <div class="m"><div class="n">3</div><div class="l">Payment rails</div></div>
+    <div class="m"><div class="n">5</div><div class="l">Role tiers</div></div>
+    <div class="m"><div class="n">1</div><div class="l">Shared database</div></div>
+  </div>
+</div>
+
+<div class="shotwrap">
+  <div class="wrap">
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><b>ad-admin · Dashboard</b></div>
+      <img src="assets/img/lms-hero.png" alt="Admin dashboard">
+    </div>
+  </div>
+</div>
+
+<main class="content">
+  <div class="wrap">
+
+    <section class="sec">
+      <div><span class="no">01</span><h2>Overview</h2></div>
+      <div class="rule"></div>
+      <p class="lead">The 5StepAds Learning Platform is a complete online-education business in software: prospects discover and buy programmes on a public storefront, payment and enrolment are provisioned automatically, students learn in a dedicated portal (web and mobile), and the whole operation is run from a single back-office console.</p>
+      <p>Rather than one monolith, the platform is four purpose-built Next.js applications that share a single Supabase (PostgreSQL) project. This keeps each surface fast and independently deployable while guaranteeing one source of truth for products, orders, customers, enrolments and content. Every money path re-prices and re-verifies server-side, every enrolment path is idempotent, and privileged data is reached only through service-role server code.</p>
+      <div class="grid2" style="margin-top:22px">
+        <div class="card"><span class="ico">Back office</span><h4>ad-admin</h4><p>The operations console: catalog, orders &amp; payments, LMS management, CRM, affiliate programme, WhatsApp &amp; email marketing, analytics, role-based access and system documentation.</p></div>
+        <div class="card"><span class="ico">Student portal</span><h4>ad-lms</h4><p>Where learners access purchased courses — dashboard, course player, resources, community feed, reviews, support and an affiliate dashboard. Backs a companion Expo mobile app via a token-authenticated API.</p></div>
+        <div class="card"><span class="ico">Storefront</span><h4>ad-sales</h4><p>Public catalog, cart and checkout (Billplz + free orders) with no login — LMS access is provisioned automatically after payment. Self-hosted, with abandoned-order recovery.</p></div>
+        <div class="card"><span class="ico">Design lab</span><h4>ad-gallery</h4><p>A high-converting landing-page / sales-page workshop used to prototype and refine campaign funnels before they ship to the live storefront.</p></div>
+      </div>
+      <figure class="browser" style="margin-top:24px">
+        <img src="assets/img/lms-fig.png" alt="Student Learn Portal">
+        <figcaption style="font-size:13.5px;color:var(--muted);padding:12px 16px;border-top:1px solid var(--line);background:var(--soft)">ad-lms — the student Learn Portal: progress tracking, resume-where-you-left-off and enrolled courses (also delivered as an Expo mobile app).</figcaption>
+      </figure>
+    </section>
+
+    <section class="sec">
+      <div><span class="no">02</span><h2>Architecture</h2></div>
+      <div class="rule"></div>
+      <p>Four thin front-ends over one authoritative data layer. Public-facing apps write directly into shared tables through their own clients; the back office reads and manages everything through the service role. Business logic that must agree across surfaces — pricing, enrolment resolution, fulfilment — is centralised so two apps can never drift apart.</p>
+      <table>
+        <thead><tr><th>Layer</th><th>Responsibility</th><th>Key design choice</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Presentation</strong></td><td>Server Components for data, client components only for interactivity</td><td>Async server components query Supabase directly — minimal API surface</td></tr>
+          <tr><td><strong>Server actions / routes</strong></td><td>Trusted writes: checkout, enrolment, webhooks, cron, mobile API</td><td>Every action re-validates input and re-checks the caller's role</td></tr>
+          <tr><td><strong>Shared libraries</strong></td><td>Pricing, course-resolution, fulfilment, notifications</td><td>One implementation, imported by every caller (<code>resolveCourseIds</code>)</td></tr>
+          <tr><td><strong>Data (Postgres)</strong></td><td>Catalog, orders, payments, enrolments, community, affiliates</td><td>RLS-first; privileged aggregation via locked-down RPCs/views</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><b>Single source of truth.</b> A page and a webhook that both "grant course access" call the exact same <code>resolveCourseIds</code> → fulfilment pipeline. Enrolment is resolved by customer email against <code>course_enrollments</code>, and every write is idempotent so the checkout redirect, the payment webhook and the recovery sweep can all run for one order without ever double-charging, double-emailing or double-enrolling.</div>
+    </section>
+
+    <section class="sec">
+      <div><span class="no">03</span><h2>Technology stack</h2></div>
+      <div class="rule"></div>
+      <table>
+        <thead><tr><th>Concern</th><th>Technology</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Framework</strong></td><td>Next.js 16 (App Router, Turbopack)</td><td>React 19, Server Components by default</td></tr>
+          <tr><td><strong>Language</strong></td><td>TypeScript 5 — strict mode</td><td><code>@/*</code> path alias, typed server-action responses</td></tr>
+          <tr><td><strong>Styling</strong></td><td>Tailwind CSS v4 (admin/lms) · 3.4 (sales)</td><td>Token-driven design, single-hue chart palette</td></tr>
+          <tr><td><strong>Database &amp; auth</strong></td><td>Supabase — PostgreSQL + Auth + Storage</td><td>One shared project across all apps</td></tr>
+          <tr><td><strong>Payments</strong></td><td>Billplz v3 · Stripe</td><td>MYR gateway + card installments &amp; membership</td></tr>
+          <tr><td><strong>Messaging</strong></td><td>WhatsApp (Meta Cloud API + Bouncer) · Brevo email</td><td>Templated confirmations &amp; marketing blasts</td></tr>
+          <tr><td><strong>Marketing / tracking</strong></td><td>Meta Pixel + Conversions API · Google Tag</td><td>Deduplicated browser + server events</td></tr>
+          <tr><td><strong>AI</strong></td><td>Google Gemini (<code>@google/genai</code>)</td><td>Live-chat replies &amp; newsletter drafting</td></tr>
+          <tr><td><strong>Documents</strong></td><td>PDFKit · Sharp · TipTap · Recharts</td><td>Invoices/receipts, image processing, rich text, charts</td></tr>
+          <tr><td><strong>Mobile</strong></td><td>Expo (React Native) + bearer-token API</td><td>Student app over <code>/api/mobile/*</code></td></tr>
+          <tr><td><strong>Hosting</strong></td><td>Vercel (admin/lms) · self-hosted OVH + Docker (sales)</td><td>Supabase Cron (pg_cron + pg_net) for schedules</td></tr>
+          <tr><td><strong>Edge / CDN</strong></td><td>Cloudflare</td><td>WAF + CDN in front of the storefront; real client IP via <code>CF-Connecting-IP</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sec">
+      <div><span class="no">04</span><h2>Security</h2></div>
+      <div class="rule"></div>
+      <p class="lead">Security is designed in at the data layer and re-enforced at every trusted boundary — the money and access paths are treated as hostile-input surfaces throughout.</p>
+      <h4 style="margin:26px 0 10px;font-size:16px">Payments &amp; access integrity</h4>
+      <ul class="feat">
+        <li><b>Never trust client prices.</b> Checkout re-fetches authoritative prices from the <code>products</code> table and re-validates coupons server-side before creating any bill.</li>
+        <li><b>Payment is always re-verified via the Billplz API</b> — never from a webhook body or URL parameters. The single free-order exception is constrained to <code>bill_url IS NULL</code> <em>and</em> <code>amount = 0</code> so a replayed bill id can't be flipped to paid.</li>
+        <li><b>Idempotent fulfilment.</b> Status transitions use conditional updates and <code>upsert … ignoreDuplicates</code> backed by DB unique constraints, so concurrent webhook / redirect / sweep writers can't duplicate orders, payments or enrolments.</li>
+        <li><b>Bill IDs are validated</b> against a strict pattern before any DB or API call.</li>
+      </ul>
+      <h4 style="margin:26px 0 10px;font-size:16px">Authentication, roles &amp; data access</h4>
+      <ul class="feat">
+        <li><b>RLS-first.</b> Because public apps write to Postgres directly, Row-Level Security is the real guard; trusted writes go only through service-role server routes.</li>
+        <li><b>Role-based access control</b> with five tiers (super admin, admin, sales, marketer, support). The proxy is the enforcement boundary; the sidebar is cosmetic only.</li>
+        <li><b>Server-side identity.</b> Server actions derive identity from the session (<code>auth.getUser()</code>) — a client-supplied user id or author name is never trusted.</li>
+        <li><b>Least privilege on Postgres.</b> New views/RPCs are revoked from <code>anon</code>/<code>authenticated</code>/<code>PUBLIC</code> and granted to <code>service_role</code> only; the Security Advisor is run after schema changes.</li>
+      </ul>
+      <h4 style="margin:26px 0 10px;font-size:16px">Secrets, uploads &amp; transport</h4>
+      <ul class="feat">
+        <li><b>Billplz secrets live in Supabase Vault</b>, reachable only through <code>SECURITY DEFINER</code> RPCs granted to the service role — never in plaintext config.</li>
+        <li><b>Signed direct-to-Storage uploads</b> keep file bytes off the app server; upload routes are IDOR-guarded by verified path ownership, with MIME/size limits.</li>
+        <li><b>Constant-time secret comparison</b> (<code>safeCompare</code>) on every webhook/notify token; CAPI emails are SHA-256 hashed and access tokens never reach the browser.</li>
+        <li><b>Rate limiting keyed on the real client IP</b> (<code>CF-Connecting-IP</code>, not spoofable <code>x-forwarded-for</code>); no stored HTML is rendered without sanitisation.</li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <div><span class="no">05</span><h2>Implementation highlights</h2></div>
+      <div class="rule"></div>
+      <div class="grid2">
+        <div class="card"><h4>Unified checkout &amp; fulfilment</h4><p>One authoritative pricing + enrolment pipeline shared by the storefront redirect, the Billplz webhook and the recovery sweep — resilient to missed webhooks via API reconciliation.</p></div>
+        <div class="card"><h4>Three payment models</h4><p>One-off Billplz orders, Stripe workshop installment plans (3× / 6×), and an All-Access membership — each cycle recorded as a real order so revenue reporting stays consistent.</p></div>
+        <div class="card"><h4>Multi-level affiliate programme</h4><p>Referral links, commission tiers, self-reported offline sales with proof upload and admin approval, CSV import with pre-flight account matching, and legacy-rate protection.</p></div>
+        <div class="card"><h4>WhatsApp marketing engine</h4><p>Composer + bulk blast with per-product templates, merge tags, jittered send delays, a global daily cap, manual opt-out list and a minute-level cron sweep with pause/resume.</p></div>
+        <div class="card"><h4>AI-assisted operations</h4><p>Gemini drafts student newsletters (with admin-editable instructions) and powers LMS live-chat replies; a zero-cost "pull from changelog" path is offered alongside.</p></div>
+        <div class="card"><h4>First-party analytics</h4><p>Cookieless page-view analytics written non-blocking from the edge via <code>event.waitUntil()</code>, with an allowlist bot filter — no consent-banner obligation.</p></div>
+      </div>
+      <div class="callout" style="margin-top:20px"><b>Operational discipline built in.</b> The admin panel ships its own living documentation: a cross-app API &amp; webhook catalog, a changelog, and a tracked known-issues register — so the state of every integration, rate limit and open risk is visible in-product, not just in code.</div>
+    </section>
+
+    <section class="sec">
+      <div><span class="no">06</span><h2>Optimizations</h2></div>
+      <div class="rule"></div>
+      <p>Performance work is driven by a real cost model (Vercel Fluid Active CPU bills compute, not wait time), so effort targets invocation count and redundant work rather than raw code size.</p>
+      <ul class="feat">
+        <li><b>Zero-waste proxy.</b> Server-to-server routes (webhooks, cron, mobile, notify) return before the Supabase client is even built — removing tens of thousands of wasted auth round-trips per month.</li>
+        <li><b>No duplicate permission fetches.</b> The proxy writes the computed role + permissions into a short cookie the sidebar reads synchronously, instead of re-running the identical lookup client-side.</li>
+        <li><b>Correct aggregation at scale.</b> A paged 1000-row helper (<code>sumPaged</code>) sums every matching row instead of a single truncated <code>select</code> — fixing silent under-reporting past PostgREST's row cap.</li>
+        <li><b>One-hop uploads.</b> Files go browser→Storage via signed tokens, not browser→server→Storage — roughly halving upload time.</li>
+        <li><b>Cheaper, faster AI calls.</b> One-shot generation switched to <code>generateContent</code> after measuring it ~4× faster than the agentic endpoint for the same prompt.</li>
+        <li><b>ISR &amp; query hygiene.</b> Dashboard renders with <code>revalidate=60</code>; queries select explicit columns and batch reads with <code>Promise.all</code>; notification sends use <code>after()</code> so serverless freezing can't drop them.</li>
+        <li><b>Scheduling moved to the database.</b> Blast dispatch runs on Supabase <code>pg_cron</code> + <code>pg_net</code> with the secret pulled from Vault at call time.</li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <div><span class="no">07</span><h2>Platform at a glance</h2></div>
+      <div class="rule"></div>
+      <div class="kv">
+        <div class="k">Apps</div><div class="v">ad-admin (back office) · ad-lms (portal + mobile API) · ad-sales (storefront) · ad-gallery (design lab)</div>
+        <div class="k">Core domains</div><div class="v">Catalog · Orders &amp; Payments · LMS · CRM · Affiliate · Marketing · Analytics</div>
+        <div class="k">Payments</div><div class="v">Billplz (MYR, incl. FPX) · Stripe (installments &amp; membership) · free RM0 flow</div>
+        <div class="k">Messaging</div><div class="v">WhatsApp (Cloud API + Bouncer) · Brevo transactional &amp; marketing email</div>
+        <div class="k">Tracking</div><div class="v">Meta Pixel + Conversions API (deduped) · Google Tag · first-party cookieless analytics</div>
+        <div class="k">Access</div><div class="v">Supabase Auth · 5-tier RBAC · admin-editable section permissions</div>
+        <div class="k">Automation</div><div class="v">Supabase Cron: order recovery, enrolment reconciliation, WhatsApp blasts, daily reports</div>
+      </div>
+      <div class="ways">
+        <h4>Ways of working</h4>
+        <p>Delivered with an <b>AI-assisted development workflow</b> (Claude) applied with disciplined engineering practice: structured code-review passes, a maintained changelog and a tracked known-issues register, Supabase Security-Advisor remediation, idempotent money &amp; enrolment paths, and least-privilege database access. AI accelerated delivery; the architecture, security model and product decisions were human-owned and reviewed.</p>
+      </div>
+    </section>
+
+    <div class="endcta">
+      <div>
+        <h3>Want the full write-up?</h3>
+        <p>The complete portfolio document for this project, formatted as a PDF.</p>
+      </div>
+      <a class="btn btn-primary" href="assets/pdf/ad-lms.pdf" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+        Download PDF
+      </a>
+    </div>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="who">Ahmad Haikal <span>5StepAds · Kuala Lumpur</span></div>
+    <div class="nav-l">
+      <a href="index.html">All work</a>
+      <a href="ad-lentur.html">Lentur</a>
+      <a href="ad-monitor.html">Monitor</a>
+      <a href="ad-chat.html">Chat</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

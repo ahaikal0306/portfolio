@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ad-monitor — Ahmad Haikal</title>
+<meta name="description" content="One screen — and one AI-callable tool — for every client's ad performance and account health across Meta, Google and TikTok.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-accent="monitor">
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand back" href="index.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      All work
+    </a>
+    <div class="links">
+      <a href="ad-lms.html">LMS</a>
+      <a href="ad-lentur.html">Lentur</a>
+      <a href="ad-chat.html">Chat</a>
+      <a class="btn btn-line" style="padding:8px 16px" href="assets/pdf/ad-monitor.pdf" target="_blank">PDF</a>
+    </div>
+  </div>
+</nav>
+
+<header class="phero">
+  <div class="grain"></div>
+  <div class="wrap">
+    <div class="eyebrow">Ad Analytics · AI-callable</div>
+    <h1>ad-monitor</h1>
+    <p class="tagline">One screen — and one AI-callable tool — for every client's ad performance and account health across Meta, Google and TikTok.</p>
+    <div class="sites">
+      <b>LIVE</b>
+      <a href="https://ads.5stepads.com" target="_blank">ads.5stepads.com</a>
+    </div>
+    <div class="cta">
+      <a class="btn btn-ghost" href="assets/pdf/ad-monitor.pdf" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+        Download PDF
+      </a>
+      <a class="btn btn-ghost" href="https://ads.5stepads.com" target="_blank">Visit site →</a>
+    </div>
+  </div>
+</header>
+
+<div class="mstrip">
+  <div class="wrap">
+    <div class="m"><div class="n">1</div><div class="l">Pane of glass</div></div>
+    <div class="m"><div class="n">MCP</div><div class="l">AI-callable</div></div>
+    <div class="m"><div class="n">3</div><div class="l">Ad adapters</div></div>
+    <div class="m"><div class="n">2</div><div class="l">Alert channels</div></div>
+  </div>
+</div>
+
+<div class="shotwrap">
+  <div class="wrap">
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><b>ad-monitor · Dashboard</b></div>
+      <img src="assets/img/monitor-hero.png" alt="ad-monitor dashboard">
+    </div>
+  </div>
+</div>
+
+<main class="content">
+  <div class="wrap">
+
+    <section class="sec">
+      <div><span class="no">01</span><h2>Overview</h2></div>
+      <div class="rule"></div>
+      <p class="lead">ad-monitor answers a question an agency asks every day: "How is client X doing right now, and is anything broken?" — in one place, for every client, across every ad platform.</p>
+      <p>Ad performance is normally scattered across many client accounts on Meta, Google and TikTok, so nobody has a single view of status and health. ad-monitor consolidates it into one dashboard <b>and</b> exposes the exact same data through a Model Context Protocol (MCP) server, so Claude or any MCP client can query client performance conversationally and even trigger reports and notifications. Crucially, it is a standalone system with its own database so that sensitive client ad-account credentials stay isolated from the rest of the organisation's apps.</p>
+      <div class="grid2" style="margin-top:22px">
+        <div class="card"><span class="ico">Human face</span><h4>Dashboard</h4><p>Clients list, latest ad status, spend breakdown, creatives, funding &amp; runway, reports and a notification log — for the team, in a browser.</p></div>
+        <div class="card"><span class="ico">AI face</span><h4>MCP server</h4><p>The same business logic exposed as callable tools over Streamable HTTP: list clients, get ad status, generate campaign/daily reports, send notifications.</p></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div><span class="no">02</span><h2>Architecture</h2></div>
+      <div class="rule"></div>
+      <p>Two thin faces — a set of pages and an MCP endpoint — over one shared library of business logic. A page and an MCP tool that both "generate a campaign report" call the <em>same</em> function, never two copies, so the dashboard and the AI can never disagree.</p>
+      <table>
+        <thead><tr><th>Component</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Dashboard pages</strong></td><td>Team-facing UI; a single auth gate (<code>requireUser</code>) backed by an admins table.</td></tr>
+          <tr><td><strong>MCP server</strong></td><td>Bearer-authenticated endpoint registering each tool as a thin wrapper over shared logic.</td></tr>
+          <tr><td><strong>Shared lib</strong></td><td>Metrics, creatives, funding, payments, report builders and notification dispatch — called by both faces.</td></tr>
+          <tr><td><strong>Platform adapters</strong></td><td>Meta / Google / TikTok behind one interface; new platforms plug in without touching anything else.</td></tr>
+          <tr><td><strong>Sync &amp; cron</strong></td><td>Scheduled jobs pull status + metric snapshots into the DB and send daily reports.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><b>The adapter contract is the key design.</b> One interface (<code>authorizationUrl</code>, <code>exchangeCode</code>, <code>fetchCampaignStatus</code>, <code>fetchMetrics</code>, with optional pixels/creatives/funding) means every platform is integrated the same way, and a platform that skips an optional capability simply contributes no data to that panel — nothing else breaks.</div>
+    </section>
+
+    <section class="sec">
+      <div><span class="no">03</span><h2>Technology stack</h2></div>
+      <div class="rule"></div>
+      <table>
+        <thead><tr><th>Concern</th><th>Technology</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Framework</strong></td><td>Next.js 16 (App Router, Turbopack)</td><td>React 19; matches the admin stack deliberately</td></tr>
+          <tr><td><strong>Language</strong></td><td>TypeScript</td><td>Zod schemas for tool inputs</td></tr>
+          <tr><td><strong>Styling</strong></td><td>Tailwind CSS v4</td><td>Recharts for spend/metric visualisation</td></tr>
+          <tr><td><strong>Data &amp; auth</strong></td><td>Supabase — PostgreSQL + Auth</td><td>Its <em>own</em> isolated project (not the shared org DB)</td></tr>
+          <tr><td><strong>AI interface</strong></td><td>Model Context Protocol (<code>mcp-handler</code>)</td><td>Streamable HTTP; Anthropic &amp; OpenAI SDKs available</td></tr>
+          <tr><td><strong>Ad platforms</strong></td><td>Meta · Google Ads · TikTok adapters</td><td>One interface, per-platform implementations</td></tr>
+          <tr><td><strong>Notifications</strong></td><td>WhatsApp (Bouncer) · Telegram (Bot API)</td><td>Logged to a notifications table before sending</td></tr>
+          <tr><td><strong>Reports</strong></td><td>PDFKit</td><td>Campaign (date range) &amp; daily reports</td></tr>
+          <tr><td><strong>Scheduling</strong></td><td>Supabase Cron (pg_cron + pg_net)</td><td>Sync every 15 min; daily report job</td></tr>
+          <tr><td><strong>Edge / DNS</strong></td><td>Cloudflare · Vercel</td><td>DNS + CDN for the dashboard domain (ads.5stepads.com)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sec">
+      <div><span class="no">04</span><h2>Security</h2></div>
+      <div class="rule"></div>
+      <p class="lead">Because this system holds the keys to clients' live ad accounts and ad spend, isolation and authenticated access are first-order concerns.</p>
+      <ul class="feat">
+        <li><b>Credential isolation by design.</b> ad-monitor is its own git repo <em>and</em> its own Supabase project — deliberately not part of the shared organisation database — so client ad-access credentials never co-mingle with other apps' data.</li>
+        <li><b>Single dashboard auth gate.</b> Every page is gated by one <code>requireUser</code> check against an admins table; new team members are granted access by a super-admin, not by manual SQL.</li>
+        <li><b>Bearer-authenticated MCP.</b> The MCP endpoint requires a bearer token, so only trusted MCP clients can reach client data or trigger reports and notifications.</li>
+        <li><b>Cron endpoints fail closed.</b> Scheduled routes require a <code>Bearer CRON_SECRET</code>, compared with a constant-time <code>safeCompare</code> — a missing or wrong secret returns 401 and the job simply never runs.</li>
+        <li><b>Least privilege on Postgres.</b> New views/RPCs are revoked from <code>anon</code>/<code>authenticated</code> and granted to the service role only, with the Security Advisor run after schema changes.</li>
+        <li><b>OAuth-based platform access.</b> The adapter contract models per-platform OAuth consent and code exchange, so client authorisation is captured through the platforms' own sanctioned flows.</li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <div><span class="no">05</span><h2>Implementation highlights</h2></div>
+      <div class="rule"></div>
+      <div class="grid2">
+        <div class="card"><h4>MCP tool suite</h4><p><code>list_clients</code>, <code>get_client_ad_status</code>, <code>generate_campaign_report</code>, <code>generate_daily_report</code> and <code>send_notification</code> — each a thin, typed wrapper that lets an LLM operate the whole system.</p></div>
+        <div class="card"><h4>One-pass metrics</h4><p>A single spend-breakdown routine returns the time series, per-platform split and totals together, rather than recomputing the same scan three times.</p></div>
+        <div class="card"><h4>Funding &amp; runway</h4><p>Balance, burn rate and days-of-runway surfaced per client — turning raw spend into an at-a-glance health signal.</p></div>
+        <div class="card"><h4>Creative overview</h4><p>Which ads are running and which actually earn, so attention goes to the creatives that matter.</p></div>
+        <div class="card"><h4>Logged notifications</h4><p>Every alert is written to a log table <em>before</em> dispatch to WhatsApp or Telegram, so there's an auditable record of what was sent and when.</p></div>
+        <div class="card"><h4>Living roadmap</h4><p>A mandatory in-product changelog and roadmap keep the framework-to-full-integration progress visible as each platform is wired in.</p></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div><span class="no">06</span><h2>Optimizations</h2></div>
+      <div class="rule"></div>
+      <ul class="feat">
+        <li><b>No duplicated logic between faces.</b> The dashboard and MCP tools share one library, eliminating the classic drift where a report means two different things depending on who asked.</li>
+        <li><b>Single-pass aggregation.</b> Metrics are computed in one pass over the data (series + split + totals) instead of repeated queries per panel.</li>
+        <li><b>Scheduling in the database.</b> Sync and reporting run on Supabase Cron (pg_cron + pg_net) rather than an external scheduler, keeping the system self-contained.</li>
+        <li><b>Extensible by contract, not by edit.</b> Adding a platform or an optional capability is an adapter implementation — no changes ripple through the dashboard, MCP layer or sync.</li>
+        <li><b>Snapshot-based history.</b> Sync writes campaign status and metric snapshots into the DB, so historical trends read from local data instead of re-hitting platform APIs on every view.</li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <div><span class="no">07</span><h2>System at a glance</h2></div>
+      <div class="rule"></div>
+      <div class="kv">
+        <div class="k">Faces</div><div class="v">Browser dashboard · Model Context Protocol server (Streamable HTTP)</div>
+        <div class="k">MCP tools</div><div class="v">list clients · get ad status · campaign report · daily report · send notification</div>
+        <div class="k">Platforms</div><div class="v">Meta · Google Ads · TikTok — one adapter interface</div>
+        <div class="k">Panels</div><div class="v">Clients · ad status · spend breakdown · creatives · funding &amp; runway · payments</div>
+        <div class="k">Notifications</div><div class="v">WhatsApp (Bouncer) · Telegram (Bot API) — logged then sent</div>
+        <div class="k">Isolation</div><div class="v">Standalone repo &amp; dedicated Supabase project for client credentials</div>
+      </div>
+      <div class="ways">
+        <h4>Ways of working</h4>
+        <p>Delivered with an <b>AI-assisted development workflow</b> (Claude) applied with disciplined engineering practice: a shared-logic architecture with one implementation behind both the dashboard and the MCP tools, bearer-authenticated endpoints with constant-time secret checks, strict credential isolation, least-privilege database access, and a maintained changelog &amp; roadmap. AI accelerated delivery; the adapter contract, security model and product decisions were human-owned and reviewed.</p>
+      </div>
+    </section>
+
+    <div class="endcta">
+      <div>
+        <h3>Want the full write-up?</h3>
+        <p>The complete portfolio document for this project, formatted as a PDF.</p>
+      </div>
+      <a class="btn btn-primary" href="assets/pdf/ad-monitor.pdf" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+        Download PDF
+      </a>
+    </div>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="who">Ahmad Haikal <span>5StepAds · Kuala Lumpur</span></div>
+    <div class="nav-l">
+      <a href="index.html">All work</a>
+      <a href="ad-lms.html">LMS</a>
+      <a href="ad-lentur.html">Lentur</a>
+      <a href="ad-chat.html">Chat</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

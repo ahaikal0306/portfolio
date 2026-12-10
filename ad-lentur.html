@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lentur — Ahmad Haikal</title>
+<meta name="description" content="A multi-tenant online-course marketplace for Malaysia — every creator gets their own branded storefront, checkout and classroom, all on one platform.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-accent="lentur">
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand back" href="index.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      All work
+    </a>
+    <div class="links">
+      <a href="ad-lms.html">LMS</a>
+      <a href="ad-monitor.html">Monitor</a>
+      <a href="ad-chat.html">Chat</a>
+      <a class="btn btn-line" style="padding:8px 16px" href="assets/pdf/ad-lentur.pdf" target="_blank">PDF</a>
+    </div>
+  </div>
+</nav>
+
+<header class="phero">
+  <div class="grain"></div>
+  <div class="wrap">
+    <div class="eyebrow">Multi-tenant Commerce Suite</div>
+    <h1>Lentur</h1>
+    <p class="tagline">A multi-tenant online-course marketplace for Malaysia — every creator gets their own branded storefront, checkout and classroom, all on one platform.</p>
+    <div class="sites">
+      <b>LIVE</b>
+      <a href="https://app.lentur.my" target="_blank">app.lentur.my</a><span class="sep">·</span>
+      <a href="https://admin.lentur.my" target="_blank">admin.lentur.my</a><span class="sep">·</span>
+      <span>{store}.lentur.my</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-ghost" href="assets/pdf/ad-lentur.pdf" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+        Download PDF
+      </a>
+      <a class="btn btn-ghost" href="https://app.lentur.my" target="_blank">Visit site →</a>
+    </div>
+  </div>
+</header>
+
+<div class="mstrip">
+  <div class="wrap">
+    <div class="m"><div class="n">Multi</div><div class="l">Tenant stores</div></div>
+    <div class="m"><div class="n">3</div><div class="l">Surfaces</div></div>
+    <div class="m"><div class="n">5</div><div class="l">Themes</div></div>
+    <div class="m"><div class="n">BYO</div><div class="l">Integrations</div></div>
+  </div>
+</div>
+
+<div class="shotwrap">
+  <div class="wrap">
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><b>Creator cockpit · Dashboard</b></div>
+      <img src="assets/img/lentur-hero.png" alt="Creator cockpit dashboard">
+    </div>
+  </div>
+</div>
+
+<main class="content">
+  <div class="wrap">
+
+    <section class="sec">
+      <div><span class="no">01</span><h2>Overview</h2></div>
+      <div class="rule"></div>
+      <p class="lead">Lentur is a Malaysian course-selling platform where creators build, brand and sell courses and students learn — a multi-tenant marketplace in which each creator effectively runs their own mini-Teachable under one shared system.</p>
+      <p>The suite spans three surfaces over one Supabase project: a <b>creator cockpit</b> for building and running a store, a <b>student space</b> for learning, and public <b>storefronts</b> that each live on their own subdomain (and optional custom domain). A separate <b>operator console</b> gives the platform team oversight of revenue, creators, payouts and trust &amp; safety. Money flows straight to each creator's own payment account — Lentur never holds funds — and every creator connects their own encrypted payment, email and tracking credentials.</p>
+      <div class="grid2" style="margin-top:22px">
+        <div class="card"><span class="ico">Creator</span><h4>Instructor cockpit</h4><p>Courses, modules &amp; lessons, bundles, categories, orders, students, reviews, team, a full website builder, marketing (discounts, bump offers, email) and settings.</p></div>
+        <div class="card"><span class="ico">Learner</span><h4>Student space</h4><p>A first-class classroom: dashboard, My Courses, a split-screen course player with notes/resources/comments, community and support — with an opt-in dark mode.</p></div>
+        <div class="card"><span class="ico">Public</span><h4>Branded storefronts</h4><p>Per-store landing pages, custom pages, course detail and a themed split-screen checkout — reachable at <code>{store}.lentur.my</code> or the creator's own domain.</p></div>
+        <div class="card"><span class="ico">Platform</span><h4>Operator console</h4><p>Subscription MRR, creator GMV, a creators ledger with drill-down, payments &amp; platform-billing ledgers, reports/exports and a trust-&amp;-safety moderation queue.</p></div>
+      </div>
+      <figure class="browser" style="margin-top:24px">
+        <img src="assets/img/lentur-fig.png" alt="Lentur operator console">
+        <figcaption style="font-size:13.5px;color:var(--muted);padding:12px 16px;border-top:1px solid var(--line);background:var(--soft)">Operator console — platform-wide overview: subscription MRR, creator GMV, live-creator &amp; refund metrics, the creators ledger and the moderation queue.</figcaption>
+      </figure>
+    </section>
+
+    <section class="sec">
+      <div><span class="no">02</span><h2>Architecture</h2></div>
+      <div class="rule"></div>
+      <p>A single Next.js creator app hosts the cockpit, the student space and the public storefront; the operator console is a sibling app. Both read the one shared Supabase project — the console using service-role reads for platform-wide aggregates. Host-based routing is what makes the marketplace multi-tenant.</p>
+      <table>
+        <thead><tr><th>Concern</th><th>Approach</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Multi-tenancy</strong></td><td>The proxy classifies the incoming host: app host → cockpit; <code>{slug}.lentur.my</code> → rewrite to that store; a verified custom domain → DB lookup → rewrite; unknown host → 404.</td></tr>
+          <tr><td><strong>Roles</strong></td><td>One account = one role (<code>creator</code> | <code>student</code>), chosen at sign-up. Creator is the superset and can switch into the student view; a DB trigger prevents self-role-change.</td></tr>
+          <tr><td><strong>Theming</strong></td><td>A storefront theme is a set of CSS custom properties; five themes from one source of truth, applied by spreading tokens onto a wrapper and styling everything from <code>var(--…)</code>.</td></tr>
+          <tr><td><strong>Data</strong></td><td>One consolidated schema (tables, indexes, RLS, storage buckets, sign-up trigger); prices stored in sen; access is RLS-first with trusted writes via service-role routes.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><b>Automatic per-store TLS.</b> Every store subdomain is served under a wildcard certificate issued via Cloudflare DNS-01, so a new store is reachable over HTTPS with zero per-store setup. Creators who connect a custom domain verify DNS in-app, then a per-domain router issues its own certificate — all behind one shared reverse proxy.</div>
+    </section>
+
+    <section class="sec">
+      <div><span class="no">03</span><h2>Technology stack</h2></div>
+      <div class="rule"></div>
+      <table>
+        <thead><tr><th>Concern</th><th>Technology</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Framework</strong></td><td>Next.js 16 (App Router, Turbopack)</td><td>React 19, Server Components by default</td></tr>
+          <tr><td><strong>Language</strong></td><td>TypeScript</td><td><code>@/*</code> path alias; server/client Supabase split</td></tr>
+          <tr><td><strong>Styling</strong></td><td>Tailwind CSS v4 — token-driven</td><td>Monochrome cockpit + five storefront themes</td></tr>
+          <tr><td><strong>Data &amp; auth</strong></td><td>Supabase (@supabase/ssr) — Postgres + Auth + Storage</td><td>Cookie-based SSR auth; new publishable/secret key style</td></tr>
+          <tr><td><strong>Payments</strong></td><td>Billplz (BYO per store)</td><td>Chip / Stripe have settings scaffolding</td></tr>
+          <tr><td><strong>Video</strong></td><td>Vimeo (tus resumable upload)</td><td>Live transcode status, privacy-hash playback</td></tr>
+          <tr><td><strong>Email</strong></td><td>Resend (BYO per store)</td><td>Receipts, marketing broadcasts, team invites</td></tr>
+          <tr><td><strong>Tracking</strong></td><td>Meta Pixel + Conversions API · Google Tag</td><td>Per-store, deduped browser + server events</td></tr>
+          <tr><td><strong>Documents / charts</strong></td><td>@react-pdf/renderer · Recharts</td><td>Invoices/receipts, cockpit analytics</td></tr>
+          <tr><td><strong>Encryption</strong></td><td>AES-256-GCM (Node crypto)</td><td>Per-store secrets encrypted at rest</td></tr>
+          <tr><td><strong>DNS / TLS</strong></td><td>Cloudflare</td><td>Wildcard cert (DNS-01) for every <code>{store}.lentur.my</code> subdomain</td></tr>
+          <tr><td><strong>Hosting</strong></td><td>Hostinger VPS · PM2 · Traefik · GitLab CI/CD</td><td>Prod + isolated staging, Let's Encrypt TLS</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sec">
+      <div><span class="no">04</span><h2>Security</h2></div>
+      <div class="rule"></div>
+      <p class="lead">A marketplace holding many creators' money paths and credentials demands strict isolation. Secrets are encrypted per store, payment is reconciled against the gateway, and the database enforces access even when the client talks to it directly.</p>
+      <h4 style="margin:26px 0 10px;font-size:16px">Credential &amp; data isolation</h4>
+      <ul class="feat">
+        <li><b>Per-store BYO credentials, encrypted at rest.</b> Payment, email and Conversions-API secrets are AES-256-GCM encrypted and stored in a private <code>store_secrets</code> table (owner-manage RLS, no public read) — never on the world-readable store row.</li>
+        <li><b>RLS-first access control.</b> Clients write to Supabase directly, so Postgres RLS is the real guard; purchases, leads and uploads are writable only through service-role server routes.</li>
+        <li><b>Forgery-proof writes.</b> Purchases are never client-inserted (a forged <code>paid</code> row could unlock any course); leads resolve their store from the slug server-side so they can't be posted against another store.</li>
+      </ul>
+      <h4 style="margin:26px 0 10px;font-size:16px">Payments &amp; uploads</h4>
+      <ul class="feat">
+        <li><b>Authoritative re-pricing.</b> Checkout re-prices the order server-side (course + discount + bump) and never trusts client amounts before creating a Billplz bill.</li>
+        <li><b>Two independent paths to "paid", both idempotent.</b> The Billplz callback (verified signature) and an on-result-page reconciliation that fetches the bill from Billplz's API — the real safety net for a missed webhook. A partial unique index makes duplicate grants impossible at the DB level.</li>
+        <li><b>Server-mediated Storage uploads, ownership-checked.</b> All image uploads go through a service-role route that is IDOR-guarded (verified path ownership per bucket) with size/MIME limits.</li>
+        <li><b>Buyer auto-enrolment keyed to the signed-in email</b> via a security-definer function scoped to the caller's own identity — you can only ever claim your own purchases.</li>
+      </ul>
+      <h4 style="margin:26px 0 10px;font-size:16px">Hardening</h4>
+      <ul class="feat">
+        <li><b>Dated security &amp; performance migrations</b> are folded into the schema, with Supabase Advisor findings triaged into "fixed" vs "deliberately accepted".</li>
+        <li><b>Creator-authored HTML is sanitised on render</b>, with page authoring treated as owner-trusted until broader sanitisation is in place for team members.</li>
+        <li><b>Self-hosted edge</b> keeps app ports firewalled to the Docker subnet (never public), with TLS terminated and auto-renewed at the reverse proxy.</li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <div><span class="no">05</span><h2>Implementation highlights</h2></div>
+      <div class="rule"></div>
+      <div class="grid2">
+        <div class="card"><h4>No-code website builder</h4><p>Themes, a live side-by-side storefront editor, custom rich-text pages, a drag-and-drop menu builder and a lead-capture CRM — all per store, each degrading gracefully to defaults until configured.</p></div>
+        <div class="card"><h4>Themed split-screen checkout</h4><p>A single-page, fit-to-screen checkout whose accent follows the store's theme, with country dial-code selector, one-click bump add-on, multi-gateway picker and a live "fields remaining" counter.</p></div>
+        <div class="card"><h4>Centralised fulfilment</h4><p>One atomic pending→paid transition grants the course, grants any bump, counts discount redemption and sends the receipt — shared by the callback, reconciliation and free checkout.</p></div>
+        <div class="card"><h4>Vimeo lesson pipeline</h4><p>Resumable uploads to a central account with live transcode-status polling (Processing → Ready) and privacy-hash-gated playback, so instructors are never left guessing.</p></div>
+        <div class="card"><h4>Per-store ad tracking</h4><p>Meta Pixel + Conversions API and Google Tag wired into the public storefront, with server-side Purchase events deduplicated against the browser event by order id.</p></div>
+        <div class="card"><h4>Operator console</h4><p>Subscription MRR and GMV, a creators ledger with per-creator drill-down, platform-billing and course-sales ledgers, CSV exports and a moderation queue whose actions write back.</p></div>
+      </div>
+      <div class="callout" style="margin-top:20px"><b>Receipts done right.</b> Because a single bill can map to multiple purchase rows (course + bump), the receipt pipeline groups line items with the discount and disambiguates Postgres foreign-key embeds explicitly — a subtle data-modelling trap handled once, centrally, so enrolled students never see "0 courses".</div>
+    </section>
+
+    <section class="sec">
+      <div><span class="no">06</span><h2>Optimizations &amp; delivery</h2></div>
+      <div class="rule"></div>
+      <ul class="feat">
+        <li><b>Zero-touch tenant onboarding.</b> Wildcard-cert subdomains mean a new store is live over HTTPS instantly; custom domains are a guided, verify-then-provision flow that refuses to issue certs for domains not yet pointed at the server (avoiding ACME retry storms).</li>
+        <li><b>Bounded, centralised queries.</b> Recent-orders and enrolled-course reads are bounded and centralised in one helper so the dashboard and "My Courses" can't diverge or over-fetch.</li>
+        <li><b>Single source of truth for shared logic.</b> Message rendering, theme tokens and fulfilment each have one implementation used by both preview and live paths, so they can't drift.</li>
+        <li><b>RLS init-plan &amp; perf migrations</b> applied to keep policy evaluation efficient as data grows.</li>
+        <li><b>Isolated staging.</b> A separate staging environment with its own database and sandbox payments lets risky schema/checkout changes be tested before promotion to production.</li>
+        <li><b>CI/CD.</b> Push-to-deploy via a self-hosted GitLab runner — <code>main</code> → production, <code>staging</code> → staging — with environment config preserved across deploys.</li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <div><span class="no">07</span><h2>Suite at a glance</h2></div>
+      <div class="rule"></div>
+      <div class="kv">
+        <div class="k">Surfaces</div><div class="v">Creator cockpit · student space · public storefronts · operator console</div>
+        <div class="k">Multi-tenancy</div><div class="v">Per-store subdomains + optional custom domains, host-routed, wildcard &amp; per-domain TLS</div>
+        <div class="k">Revenue model</div><div class="v">Creator subscription plans (SaaS MRR); course GMV flows directly to creators</div>
+        <div class="k">Integrations</div><div class="v">Billplz · Vimeo · Resend · Meta Pixel + CAPI · Google Tag — BYO per store, encrypted</div>
+        <div class="k">Builder</div><div class="v">Themes · storefront editor · custom pages · menu builder · leads CRM</div>
+        <div class="k">Infrastructure</div><div class="v">Hostinger VPS · PM2 · Traefik · GitLab CI/CD · isolated staging</div>
+      </div>
+      <div class="ways">
+        <h4>Ways of working</h4>
+        <p>Delivered with an <b>AI-assisted development workflow</b> (Claude) applied with disciplined engineering practice: structured code-review passes, a suite-wide changelog and known-issues register, per-store secret encryption, RLS-first access with Supabase Advisor remediation, and idempotent, gateway-reconciled checkout. AI accelerated delivery; the multi-tenant architecture, security model and product decisions were human-owned and reviewed.</p>
+      </div>
+    </section>
+
+    <div class="endcta">
+      <div>
+        <h3>Want the full write-up?</h3>
+        <p>The complete portfolio document for this project, formatted as a PDF.</p>
+      </div>
+      <a class="btn btn-primary" href="assets/pdf/ad-lentur.pdf" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+        Download PDF
+      </a>
+    </div>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="who">Ahmad Haikal <span>5StepAds · Kuala Lumpur</span></div>
+    <div class="nav-l">
+      <a href="index.html">All work</a>
+      <a href="ad-lms.html">LMS</a>
+      <a href="ad-monitor.html">Monitor</a>
+      <a href="ad-chat.html">Chat</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
