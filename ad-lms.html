@@ -145,7 +145,8 @@
         <li><b>Billplz secrets live in Supabase Vault</b>, reachable only through <code>SECURITY DEFINER</code> RPCs granted to the service role — never in plaintext config.</li>
         <li><b>Signed direct-to-Storage uploads</b> keep file bytes off the app server; upload routes are IDOR-guarded by verified path ownership, with MIME/size limits.</li>
         <li><b>Constant-time secret comparison</b> (<code>safeCompare</code>) on every webhook/notify token; CAPI emails are SHA-256 hashed and access tokens never reach the browser.</li>
-        <li><b>Rate limiting keyed on the real client IP</b> (<code>CF-Connecting-IP</code>, not spoofable <code>x-forwarded-for</code>); no stored HTML is rendered without sanitisation.</li>
+        <li><b>Distributed rate limiting that holds under scale.</b> Public, money-adjacent paths (checkout, lead capture) are throttled by a <b>Postgres-backed fixed-window limiter</b> — an atomic check-and-increment RPC, so one global limit holds across every serverless instance instead of a per-process counter that silently weakens to limit×instances. It <b>fails closed</b> and keys on the real client IP (<code>CF-Connecting-IP</code>), never the spoofable <code>x-forwarded-for</code>.</li>
+        <li><b>Sanitised output.</b> No stored, admin-authored HTML is rendered without sanitisation.</li>
       </ul>
     </section>
 
@@ -159,6 +160,7 @@
         <div class="card"><h4>WhatsApp marketing engine</h4><p>Composer + bulk blast with per-product templates, merge tags, jittered send delays, a global daily cap, manual opt-out list and a minute-level cron sweep with pause/resume.</p></div>
         <div class="card"><h4>AI-assisted operations</h4><p>Gemini drafts student newsletters (with admin-editable instructions) and powers LMS live-chat replies; a zero-cost "pull from changelog" path is offered alongside.</p></div>
         <div class="card"><h4>First-party analytics</h4><p>Cookieless page-view analytics written non-blocking from the edge via <code>event.waitUntil()</code>, with an allowlist bot filter — no consent-banner obligation.</p></div>
+        <div class="card"><h4>Inbound integration API</h4><p>An API-key-authenticated enrolment webhook lets external tools (n8n, Zapier, server-to-server) grant course access through the same idempotent pipeline — constant-time key check, no CORS surface, and documented in-product.</p></div>
       </div>
       <div class="callout" style="margin-top:20px"><b>Operational discipline built in.</b> The admin panel ships its own living documentation: a cross-app API &amp; webhook catalog, a changelog, and a tracked known-issues register — so the state of every integration, rate limit and open risk is visible in-product, not just in code.</div>
     </section>
