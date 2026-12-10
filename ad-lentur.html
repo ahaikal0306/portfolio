@@ -128,6 +128,7 @@
       <p class="lead">A marketplace holding many creators' money paths and credentials demands strict isolation. Secrets are encrypted per store, payment is reconciled against the gateway, and the database enforces access even when the client talks to it directly.</p>
       <h4 style="margin:26px 0 10px;font-size:16px">Credential &amp; data isolation</h4>
       <ul class="feat">
+        <li><b>Managed authentication.</b> Credentials are handled by Supabase Auth — bcrypt-hashed and stored by the provider, so the app never stores or handles raw passwords; sensitive changes re-verify the current password server-side.</li>
         <li><b>Per-store BYO credentials, encrypted at rest.</b> Payment, email and Conversions-API secrets are AES-256-GCM encrypted and stored in a private <code>store_secrets</code> table (owner-manage RLS, no public read) — never on the world-readable store row.</li>
         <li><b>RLS-first access control.</b> Clients write to Supabase directly, so Postgres RLS is the real guard; purchases, leads and uploads are writable only through service-role server routes.</li>
         <li><b>Forgery-proof writes.</b> Purchases are never client-inserted (a forged <code>paid</code> row could unlock any course); leads resolve their store from the slug server-side so they can't be posted against another store.</li>

@@ -135,6 +135,7 @@
       </ul>
       <h4 style="margin:26px 0 10px;font-size:16px">Authentication, roles &amp; data access</h4>
       <ul class="feat">
+        <li><b>Managed authentication.</b> Credentials are handled by Supabase Auth — bcrypt-hashed and stored by the provider, so the apps never store or handle raw passwords; sensitive changes re-verify the current password server-side.</li>
         <li><b>RLS-first.</b> Because public apps write to Postgres directly, Row-Level Security is the real guard; trusted writes go only through service-role server routes.</li>
         <li><b>Role-based access control</b> with five tiers (super admin, admin, sales, marketer, support). The proxy is the enforcement boundary; the sidebar is cosmetic only.</li>
         <li><b>Server-side identity.</b> Server actions derive identity from the session (<code>auth.getUser()</code>) — a client-supplied user id or author name is never trusted.</li>
